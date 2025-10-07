@@ -1,0 +1,57 @@
+# arguments for dataset
+dataset: all  # or "all"
+cluster_idx: 0    # 0, 1, 2, 3 (used only if dataset == "cluster")
+
+paths:
+  all:
+    train_path: "all_r/data_r/data_r_dataset/train"
+    val_path: "all_r/data_r/data_r_dataset/val"
+    test_path: "all_r/data_r/data_r_dataset/test"
+    mean: [0.0420, 0.0000, 0.0000] #[0.0396, 0.0012, 0.0020]
+    std: [0.1030, 0.0001, 0.0001] #[0.0992, 0.0024, 0.0028]
+
+  cluster:
+    cluster0:
+      train_path: "/home/ckdo2/Cell_brightness/Binary_Segmentation/data/cluster0_dataset/train"
+      val_path: "/home/ckdo2/Cell_brightness/Binary_Segmentation/data/cluster0_dataset/val"
+      test_path: "/home/ckdo2/Cell_brightness/Binary_Segmentation/data/cluster0_dataset/real_dim"
+      mean: [0.485, 0.456, 0.406] #[0.0069, 0.0008, 0.0028]
+      std: [0.229, 0.224, 0.225] #[0.0136, 0.0014, 0.0015]
+
+    cluster1:
+      train_path: "/home/ckdo2/Cell_brightness/Binary_Segmentation/data/cluster1_dataset/train"
+      val_path: "/home/ckdo2/Cell_brightness/Binary_Segmentation/data/cluster1_dataset/val"
+      test_path: "/home/ckdo2/Cell_brightness/Binary_Segmentation/data/cluster1_dataset/test"
+      mean: [0.0175, 0.0011, 0.0023]
+      std: [0.0670, 0.0023, 0.0027]
+
+    cluster2:
+      train_path: "/home/ckdo2/Cell_brightness/Binary_Segmentation/data/cluster2_dataset/train"
+      val_path: "/home/ckdo2/Cell_brightness/Binary_Segmentation/data/cluster2_dataset/val"
+      test_path: "/home/ckdo2/Cell_brightness/Binary_Segmentation/data/cluster2_dataset/test"
+      mean: [0.1006, 0.0014, 0.0017]
+      std: [0.1940, 0.0029, 0.0035]
+
+    cluster3:
+      train_path: "/home/ckdo2/Cell_brightness/Binary_Segmentation/data/cluster3_dataset/train"
+      val_path: "/home/ckdo2/Cell_brightness/Binary_Segmentation/data/cluster3_dataset/val"
+      test_path: "/home/ckdo2/Cell_brightness/Binary_Segmentation/data/cluster3_dataset/test"
+      mean: [0.0039, 0.0003, 0.0005]
+      std: [0.0228, 0.0011, 0.0016]  
+
+# arguments for training
+training:
+  epochs: 500
+  batch_size: 8
+  lr: 0.0001
+  img_size: 2048
+  patch_size: 512
+  seed: 41
+  num_worker: 0
+  port: "None" #"tcp://0.0.0.0:12345"
+  earlystop_patience: 50
+  model: "efficientnet" # select ["unet", "resnetXt", "efficientnet", "fpn", "deeplabv3+", "pspnet"]
+  backbone: "resnet18"
+  dilations: [3, 6, 9] # if the model is deeplabv3+
+
+  
